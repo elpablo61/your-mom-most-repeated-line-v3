@@ -8,6 +8,9 @@ const ENTRY_PARTS = [
 
 const entry = ENTRY_PARTS.join(" ");
 
-mkdirSync("/output", { recursive: true });
-writeFileSync("/output/entry.txt", entry + "\n", "utf8");
-console.log(`Wrote ${entry.length} chars to /output/entry.txt`);
+const OUTPUT_DIR = "/output";
+const OUTPUT_FILE = `${OUTPUT_DIR}/entry.txt`;
+
+mkdirSync(OUTPUT_DIR, { recursive: true });
+writeFileSync(OUTPUT_FILE, entry + "\n", "utf8");
+console.log(`Wrote ${entry.length} chars to ${OUTPUT_FILE}`);
